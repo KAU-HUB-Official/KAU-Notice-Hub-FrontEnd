@@ -123,6 +123,10 @@ fallback 경로에서는, 전문을 글자 단위로 점진 노출하는 클라�
 `safeHttpUrl`(`src/lib/notices.ts`)로 스킴을 검사해 `http(s)`와 상대 경로만 링크로 렌더하고,
 `javascript:`·`data:` 같은 값은 링크 대신 제목 텍스트로 표시한다.
 
+링크는 `originalNoticeUrl`(`src/lib/notices.ts`)이 만든다. 학과·대학 홈페이지(`college.kau.ac.kr`)는
+주소에 `bbsFlag=View`가 없으면 글 대신 게시판 목록을 보여주므로 이 값을 붙인다. 상세 페이지와
+북마크의 원문 링크도 같은 함수를 쓴다.
+
 ## 단발 응답(`/api/chat`)
 
 스트리밍을 쓰지 않는 `/api/chat`은 아래 shape를 반환한다.
@@ -144,7 +148,7 @@ interface ChatAnswer {
 | 모바일 전체화면 시트 진입점 | `src/components/chat-launcher.tsx` |
 | 공지 대상 선택 버튼 | `src/components/ChatTargetSelect.tsx` |
 | 답변의 `**굵게**` 표시 | `src/components/InlineBold.tsx` |
-| 링크 스킴 검증(`safeHttpUrl`) | `src/lib/notices.ts` |
+| 링크 스킴 검증(`safeHttpUrl`), 원문 링크(`originalNoticeUrl`) | `src/lib/notices.ts` |
 | 스트리밍 route handler | `src/app/api/chat/stream/route.ts` |
 | 단발 route handler | `src/app/api/chat/route.ts` |
 | 백엔드 API 클라이언트 | `src/server/notices/backend-notice-service.ts` |

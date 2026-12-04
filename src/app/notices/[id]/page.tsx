@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import BookmarkButton from "@/components/BookmarkButton";
 import { MarkdownContent } from "@/components/MarkdownContent";
-import { formatSourceLabel, getNoticeSourceNames, safeHttpUrl } from "@/lib/notices";
+import { formatSourceLabel, getNoticeSourceNames, originalNoticeUrl, safeHttpUrl } from "@/lib/notices";
 import { buildMetaDescription, siteConfig } from "@/lib/site";
 import { NoticeNavigation } from "@/lib/types";
 import { noticeService } from "@/server/notices";
@@ -85,7 +85,7 @@ export default async function NoticeDetailPage({ params }: NoticeDetailPageProps
 
   const sourceNames = getNoticeSourceNames(notice);
   // 크롤러가 넘긴 링크는 http(s)만 신뢰한다. 그 외 스킴은 링크 대신 텍스트로 표시된다.
-  const noticeUrl = safeHttpUrl(notice.url);
+  const noticeUrl = originalNoticeUrl(notice.url);
 
   const jsonLd = {
     "@context": "https://schema.org",

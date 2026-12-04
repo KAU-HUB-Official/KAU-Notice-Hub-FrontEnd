@@ -157,3 +157,19 @@ export function safeHttpUrl(value: unknown): string | null {
   const protocol = scheme[1].toLowerCase();
   return protocol === "http" || protocol === "https" ? cleaned : null;
 }
+
+const COLLEGE_POST_URL = /^https?:\/\/college\.kau\.ac\.kr\/web\/pages\/[^?#]+\?[^#]*\bnttId=\d+/i;
+
+/**
+ * 공지 원문으로 가는 링크. 링크로 쓸 수 없는 값이면 null.
+ *
+ * 학과·대학 홈페이지(college.kau.ac.kr)는 주소에 `bbsFlag=View`가 없으면 글 대신
+ * 게시판 목록을 보여준다. 저장된 주소는 공지를 구분하는 값이라 그대로 두고 링크에만 붙인다.
+ */
+export function originalNoticeUrl(value: unknown): string | null {
+  const url = safeHttpUrl(value);
+  if (!url || !COLLEGE_POST_URL.test(url) || /[?&]bbsFlag=/i.test(url)) {
+    return url;
+  }
+  return `${url}&bbsFlag=View`;
+}
