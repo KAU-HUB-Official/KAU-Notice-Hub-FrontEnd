@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
+import { prepareNoticeMarkdown, remarkRepairBold } from "@/lib/notice-markdown";
 
 interface MarkdownContentProps {
   content: string;
@@ -10,7 +11,8 @@ interface MarkdownContentProps {
 /**
  * 백엔드 크롤러가 생성한 Markdown 공지 본문을 안전하게 렌더한다.
  *
- * - `remark-gfm`로 표/체크리스트/취소선 지원
+ * - `remark-gfm`로 표/체크리스트/취소선 지원. `~` 하나는 시간·날짜 범위라서 취소선으로 보지 않는다
+ * - `remarkRepairBold`로 글자로 남은 `**`를 굵게 표시 (`remarkBreaks`보다 먼저 실행해야 한다)
  * - `remark-breaks`로 단일 줄바꿈(`\n`)을 실제 줄바꿈으로 렌더 (백엔드는 항목을 단일 `\n`으로 분리)
  * - 외부 링크는 새 탭, `rel="noreferrer"`
  * - 이미지는 lazy load + max-width 보정
@@ -38,7 +40,11 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
   return (
     <div className={proseClass}>
       <Markdown
-        remarkPlugins={[remarkGfm, remarkBreaks]}
+        remarkPlugins={[
+          [remarkGfm, { singleTilde: false }],
+          remarkRepairBold,
+          remarkBreaks
+        ]}
         components={{
           a: ({ href, children, ...rest }: ComponentPropsWithoutRef<"a">) => {
             const isExternal =
@@ -61,7 +67,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
           ),
         }}
       >
-        {trimmed}
+        {prepareNoticeMarkdown(trimmed)}
       </Markdown>
     </div>
   );

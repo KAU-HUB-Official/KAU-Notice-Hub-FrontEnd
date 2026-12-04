@@ -154,6 +154,7 @@ src/app/auth/kakao      카카오 로그인 시작·콜백
 src/components          공지 탐색, 목록, 상세 표시, Markdown 본문, 챗봇 UI
 src/lib/types.ts        프론트 타입
 src/lib/notices.ts      필터 sentinel, source 표시 유틸, 링크 스킴 검증
+src/lib/notice-markdown.ts 공지 본문 Markdown 보정 (굵게 표시, 가린 번호의 별표, 줄바꿈 낀 링크)
 src/lib/site.ts         사이트 메타데이터, 메타 설명 생성 유틸
 src/server/notices      백엔드 API 클라이언트
 src/server/auth         로그인 쿠키, 카카오 Redirect URI, 로그인 필요 route 공통 처리
