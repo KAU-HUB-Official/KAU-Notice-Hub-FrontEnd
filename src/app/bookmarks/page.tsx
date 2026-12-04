@@ -6,7 +6,7 @@ import AccountMenu from "@/components/AccountMenu";
 import BookmarkButton from "@/components/BookmarkButton";
 import NoticeCard from "@/components/NoticeCard";
 import WithdrawButton from "@/components/WithdrawButton";
-import { formatSourceLabel, safeHttpUrl } from "@/lib/notices";
+import { formatSourceLabel, originalNoticeUrl } from "@/lib/notices";
 import { Bookmark, BookmarkListResult } from "@/lib/types";
 import { getAccessToken } from "@/server/auth/session";
 import { noticeService } from "@/server/notices";
@@ -48,7 +48,7 @@ function formatBookmarkedAt(value: string): string {
 
 // 공지가 1년이 지나 스냅샷에서 빠지면 notice가 null이다. 북마크 시점에 저장한 제목·원문 링크로 보여준다.
 function RemovedNoticeCard({ bookmark }: { bookmark: Bookmark }) {
-  const originalUrl = safeHttpUrl(bookmark.saved.url);
+  const originalUrl = originalNoticeUrl(bookmark.saved.url);
   return (
     <article className="relative w-full min-w-0 rounded-lg border border-dashed border-slate-300 bg-slate-50 p-3.5 md:p-4">
       <p className="pr-8 text-[11px] font-medium text-slate-500">목록에서 내려간 공지</p>

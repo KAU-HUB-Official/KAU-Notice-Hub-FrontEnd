@@ -3,6 +3,7 @@ import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import { prepareNoticeMarkdown, remarkRepairBold } from "@/lib/notice-markdown";
+import { originalNoticeUrl } from "@/lib/notices";
 
 interface MarkdownContentProps {
   content: string;
@@ -51,7 +52,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
               typeof href === "string" && /^https?:\/\//i.test(href);
             return (
               <a
-                href={href}
+                href={isExternal ? originalNoticeUrl(href) ?? href : href}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noreferrer noopener" : undefined}
                 {...rest}

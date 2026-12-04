@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 
-import { ALL_TARGETS, safeHttpUrl } from "@/lib/notices";
+import { ALL_TARGETS, originalNoticeUrl } from "@/lib/notices";
 import { useCurrentTarget } from "@/lib/target-store";
 import { ChatStreamEvent, NoticeReference } from "@/lib/types";
 
@@ -496,7 +496,7 @@ export default function ChatPanel({
                     <ul className="space-y-1">
                       {message.references.map((reference) => {
                         // 백엔드/LLM이 내려준 링크는 http(s)만 신뢰한다.
-                        const href = safeHttpUrl(reference.url);
+                        const href = originalNoticeUrl(reference.url);
 
                         return (
                           <li
