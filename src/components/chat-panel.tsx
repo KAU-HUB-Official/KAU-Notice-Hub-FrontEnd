@@ -69,12 +69,12 @@ const INITIAL_MESSAGE: PanelMessage = {
 
 // 빈 채팅 영역을 채우는 클릭형 예시 질문. 라벨이 곧 전송되는 질문이다.
 const SUGGESTED_QUESTIONS = [
-  "수강신청 언제예요?",
+  "기말고사 언제예요?",
   "성적 언제 나오나요?",
-  "신청 가능한 장학금이 있나요?",
-  "진행 중인 공모전이나 대회가 있나요?",
-  "교내 채용·인턴 공고 있나요?",
-  "기숙사 모집 언제 시작해요?",
+  "겨울 계절학기 수업은 언제 시작해요?",
+  "국가장학금 신청 언제까지예요?",
+  "전과 신청 언제예요?",
+  "휴학 신청 언제부터예요?",
 ];
 
 const STATUS_PLACEHOLDER: Record<NonNullable<PanelMessage["status"]>, string> = {
